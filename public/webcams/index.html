@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Webcams</title>
+<style>
+  :root { color-scheme: light dark; --bg:#eef2f4; --card:#fff; --text:#17242b; --leise:#566871; --akzent:#0b5f86; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10181c; --card:#1b262c; --text:#e8eff2; --leise:#9db0b9; --akzent:#7cc6ea; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text); font:16px/1.45 system-ui,sans-serif; }
+  main, header { max-width:1200px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; }
+  h1 { font-size:1.5rem; margin:0; }
+  h2 { font-size:1.15rem; margin:28px 0 12px; }
+  button { font:inherit; min-height:44px; padding:0 16px; border:0; border-radius:8px; background:var(--akzent); color:var(--bg); cursor:pointer; }
+  #stand { color:var(--leise); font-size:.9rem; margin:4px 0 0; }
+  .raster { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px; }
+  .cam { background:var(--card); border-radius:10px; overflow:hidden; }
+  .cam img, .cam iframe { display:block; width:100%; aspect-ratio:16/9; border:0; object-fit:cover; background:#0003; }
+  .cam iframe { aspect-ratio:4/3; }
+  .fuss { padding:10px 14px 12px; }
+  .fuss h3 { font-size:1rem; margin:0; }
+  .fuss p { margin:2px 0 6px; color:var(--leise); font-size:.9rem; }
+  .fuss a { color:var(--akzent); display:inline-block; padding:6px 0; }
+  .fehler { padding:32px 14px; text-align:center; color:var(--leise); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Meine Webcams</h1><p id="stand"></p></div>
+  <button id="neu" type="button">Bilder neu laden</button>
+</header>
+<main id="inhalt"></main>
+<script>
+// Neue Kamera: Zeile kopieren und anpassen.
+// bild   = direkte Bildadresse (.jpg), wird alle 5 Minuten neu geladen
+// player = Adresse eines einbettbaren Livebild-Players
+const A = "https://www.achensee.com/webcams/processed/webcam-pertisau-";
+const F = "https://webtv.feratel.com/webtv/?design=v5&lg=de&cam=";
+const GRUPPEN = [
+  { titel: "Pertisau – Langlaufen", kameras: [
+    { name: "Langlaufzentrum", info: "Blick in die Karwendeltäler", bild: A + "karwendeltal_full.jpg" },
+    { name: "Falzturn", info: "Falzthurntal", bild: A + "falzturn_full.jpg" },
+    { name: "Gramaialm", info: "Talschluss Falzthurntal, 1.266 m", bild: A + "gramaialm_full.jpg" },
+    { name: "Gernalm", info: "Gerntal, 1.248 m", bild: A + "gernalm_full.jpg" }
+  ]},
+  { titel: "Hecher / Kellerjoch", kameras: [
+    { name: "Kellerjoch", info: "1.886 m, auf Höhe Hecherhaus", player: F + "5780" },
+    { name: "Kellerjoch Speichersee", info: "1.730 m", player: F + "5787" }
+  ]}
+];
+
+const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+const bilder = [];
+
+for (const g of GRUPPEN) {
+  const raster = el("div"); raster.className = "raster";
+  for (const k of g.kameras) {
+    const karte = el("article"); karte.className = "cam";
+    if (k.bild) {
+      const link = el("a"); link.href = k.bild; link.target = "_blank"; link.rel = "noopener";
+      const img = el("img"); img.alt = "Webcam " + k.name;
+      const fehler = el("div", "Bild gerade nicht verfügbar"); fehler.className = "fehler"; fehler.hidden = true;
+      img.onload = () => { img.hidden = false; img.style.display = ""; fehler.hidden = true; };
+      img.onerror = () => { img.style.display = "none"; fehler.hidden = false; };
+      link.append(img, fehler); karte.append(link);
+      bilder.push({ img, url: k.bild });
+    } else {
+      const f = el("iframe"); f.src = k.player; f.title = "Webcam " + k.name;
+      f.loading = "lazy"; f.allowFullscreen = true; karte.append(f);
+    }
+    const fuss = el("div"); fuss.className = "fuss";
+    const a = el("a", k.bild ? "Bild groß öffnen" : "Livebild groß öffnen");
+    a.href = k.bild || k.player; a.target = "_blank"; a.rel = "noopener";
+    fuss.append(el("h3", k.name), el("p", k.info), a);
+    karte.append(fuss); raster.append(karte);
+  }
+  document.getElementById("inhalt").append(el("h2", g.titel), raster);
+}
+
+let zuletzt = 0;
+function laden() {
+  zuletzt = Date.now();
+  for (const b of bilder) b.img.src = b.url + "?t=" + zuletzt;
+  document.getElementById("stand").textContent = "Geladen um " +
+    new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+}
+document.getElementById("neu").onclick = laden;
+setInterval(() => { if (!document.hidden) laden(); }, 300000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - zuletzt > 300000) laden(); });
+laden();
+</script>
+</body>
+</html>
