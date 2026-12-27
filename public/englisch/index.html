@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job-Englisch</title>
+<meta name="claude:search" content="Sprachlern-App für Englisch im Beruf, Oberfläche auf Deutsch. Man hört langsame Podcasts und typische Sätze aus dem Arbeitsalltag, baut sie nach, spricht sie und übt Dialoge zu Meetings, Telefonaten und Problemen. Weißes Design mit grünem Band und Sprechblase; Vokabeltrainer mit Wiederholungssystem, ähnlich wie Karteikarten-Apps.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#00b86b">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#ecf6f0);--soft:light-dark(#eafaf2,#10261b);--line:light-dark(#c9d8d0,#2a4537);--mute:light-dark(#4b5a52,#a3b8ac);--green:light-dark(#00b86b,#00a862);--link:light-dark(#00693d,#5fe0a4);--bad:light-dark(#b3261e,#ff9a8f);--badbg:light-dark(#fdecea,#351613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:22px;margin:0 0 12px}p{margin:0}
+button{font:600 16px/1.3 Inter,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{width:100%;max-width:720px;margin:0 auto;padding:0 18px}
+.main{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;width:100%}
+.main:disabled{opacity:.35}
+.sec{border:2px solid var(--ink);border-radius:14px;padding:12px 18px;width:100%}
+.mute{color:var(--mute);font-size:14px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{flex:1;overflow-y:auto}
+.hero{background:var(--green);color:#0b0b10;padding:22px 0 30px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.hero h1{font-size:32px}
+.bub{background:#fff;border-radius:26px;padding:22px;position:relative;margin-bottom:30px}
+.bub::after{content:"";position:absolute;left:34px;bottom:-21px;border:11px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.bub b{font:500 clamp(24px,6.5vw,34px)/1.2 "Space Grotesk",sans-serif;display:block;margin:4px 0 8px}
+.bub button{display:flex;align-items:center;gap:8px;padding:0;color:#00693d}
+.hero .main{background:#0b0b10;color:#fff}
+.days{display:flex;gap:6px}.days i{flex:1;text-align:center;font-style:normal;font-size:13px;color:var(--mute)}
+.days i::before{content:"";display:block;height:10px;border-radius:5px;background:var(--line);margin-bottom:6px}
+.days i.on::before{background:var(--green)}
+section{padding:26px 0 4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.nums b{font:700 32px/1 "Space Grotesk",sans-serif;display:block}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.row svg{color:var(--link)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+nav{border-top:1px solid var(--line);background:var(--bg)}nav .w{display:flex}
+nav button{flex:1 1 auto;font-size:14px;padding:12px 4px;color:var(--mute)}nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--green)}
+.back{padding:0 10px 0 0}
+.ex{min-height:100%;display:flex;flex-direction:column;padding-top:12px;padding-bottom:18px}
+.exh{display:flex;align-items:center;gap:12px}.exh .bar{flex:1}
+.body{flex:1;padding:24px 0;display:flex;flex-direction:column;gap:16px}
+.say{background:var(--soft);border-radius:26px 26px 26px 4px;padding:20px;font:500 21px/1.35 "Space Grotesk",sans-serif}
+.say.me{border-radius:26px 26px 4px 26px;background:var(--green);color:#0b0b10;align-self:flex-end;font-size:18px}
+.aud{display:flex;gap:10px}.aud button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;background:var(--soft);border-radius:14px;padding:12px;color:var(--link)}
+.opts{display:grid;gap:10px}
+.opts button{border:2px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;font-weight:400;line-height:1.4}
+.opts .ok{border-color:var(--green);background:var(--soft)}.opts .no{border-color:var(--bad);background:var(--badbg)}
+.slot{min-height:104px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding-bottom:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.slot button,.tiles button{border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:46px}
+.tiles button:disabled{opacity:.2}
+.fb{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:8px}.fb.bad{background:var(--badbg)}
+.fb h3{font-size:19px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.miss{color:var(--bad);text-decoration:underline;text-underline-offset:4px}
+.mic{align-self:center;width:112px;height:112px;border-radius:50%;background:var(--green);color:#0b0b10;display:grid;place-items:center}
+.mic.on{animation:p 1s infinite alternate}@keyframes p{to{transform:scale(1.1)}}
+.ply{background:var(--green);color:#0b0b10;border-radius:22px;padding:18px;position:sticky;top:8px;z-index:1}
+.ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin:8px 0 4px}.ctl button{font-size:15px;min-width:56px}
+.ctl .pp{width:72px;height:72px;border-radius:50%;background:#0b0b10;color:#fff;display:grid;place-items:center}
+.ply input{width:100%;height:32px;margin:0;accent-color:#0b0b10;display:block}.ply .t{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.ln{display:block;width:100%;text-align:left;font-weight:400;font-size:17px;line-height:1.45;padding:10px 14px;border-radius:14px;color:var(--mute)}
+.ln small{display:block;font-size:14px;margin-top:2px}.ln.on{background:var(--soft);color:var(--ink)}.ln.rep{font-weight:600}
+.hide small{display:none}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex:none;border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg button{padding:6px 12px;font-size:14px;min-height:44px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<main id="app"></main>
+<nav id="nav" aria-label="Bereiche"><div class="w"><button data-a="tab" data-v="today">Heute</button><button data-a="tab" data-v="topics">Situationen</button><button data-a="tab" data-v="pods">Podcasts</button><button data-a="tab" data-v="cards">Meine Sätze</button></div></nav>
+<script src="podcasts.js"></script><script src="audio.js"></script>
+<script>
+{
+// ---------- Inhalte ----------
+// Satz: [englisch, deutsch, Tipp?]   Dialog: [Partner, deutsch, [richtig, warum gut], [falsch, warum], [falsch, warum]]
+const T=[
+{id:'nachfragen',n:'Nachfragen',s:'Wenn du etwas nicht verstanden hast',i:'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.5',
+p:[['Sorry, could you say that again?','Entschuldigung, könnten Sie das noch einmal sagen?','„Again please?“ klingt schroff. Mit „could you“ ist es höflich.'],
+['Could you speak a bit more slowly, please?','Könnten Sie bitte etwas langsamer sprechen?'],
+['What exactly do you mean by that?','Was genau meinen Sie damit?'],
+['Let me check if I understood you correctly.','Lassen Sie mich prüfen, ob ich Sie richtig verstanden habe.'],
+['Could you send me that in an email?','Könnten Sie mir das per E-Mail schicken?'],
+['How do you spell that?','Wie schreibt man das?','Nicht „How do you write that?“. Beim Buchstabieren sagt man „spell“.']],
+d:[['We need to move the kick-off to the thirteenth.','Wir müssen das Auftakttreffen auf den Dreizehnten verlegen.',['Sorry, was that the thirteenth or the thirtieth?','Thirteen und thirty klingen ähnlich: Nachfragen lohnt sich.'],['What? Again, please.','Verständlich, klingt aber schroff. Besser: „Sorry, could you say that again?“'],['Please repeat you.','„sich wiederholen“ passt hier nicht. Richtig: „Could you repeat that, please?“']],
+['The thirteenth, one three. And we need your input beforehand.','Der Dreizehnte, eins drei. Und wir brauchen vorher Ihren Beitrag.',['What exactly do you need from me?','Konkret nachgefragt.'],['What do you mean with input?','Fast richtig, aber es heißt „What do you mean by input?“'],['How do you mean that exactly?','Wörtlich übersetzt. Besser: „What exactly do you mean?“']],
+['Just the current figures and a short summary.','Nur die aktuellen Zahlen und eine kurze Zusammenfassung.',['So, the figures and a summary before the thirteenth. Is that right?','In eigenen Worten bestätigt: So merkst du sofort, ob du alles verstanden hast.'],['Okay, the actual figures. Is that right?','„actual“ heißt „tatsächlich“. „Aktuell“ ist „current“.'],['Okay, I have understand.','Richtig wäre „I have understood“ oder einfach „Got it“.']]]},
+{id:'smalltalk',n:'Small Talk',s:'Vor dem Meeting, in der Kaffeeküche',i:'M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 4h-2M8 6V4m4 2V4',
+p:[['How was your weekend?','Wie war dein Wochenende?'],
+['Did you have a good trip?','Hatten Sie eine gute Anreise?'],
+['I have been working here for five years.','Ich arbeite seit fünf Jahren hier.','Nicht „I work here since five years“. Dauer: „have been …ing“ mit „for“.'],
+['What do you do exactly?','Was machen Sie beruflich genau?'],
+['Can I get you a coffee?','Kann ich Ihnen einen Kaffee holen?'],
+['It was nice talking to you.','Es war nett, mit Ihnen zu reden.']],
+d:[['Hi, nice to finally meet you in person!','Hallo, schön, Sie endlich persönlich kennenzulernen!',['Nice to meet you too! How was your trip?','Gegenfrage gestellt: So bleibt das Gespräch in Gang.'],['Thank you, I am also.','„Ich auch“ lässt sich so nicht übersetzen. Richtig: „You too“ oder „Nice to meet you too“.'],['How do you do your travel?','Das fragt, wie jemand allgemein reist. Richtig: „How was your trip?“']],
+['Pretty good, thanks. How long have you been with the company?','Ganz gut, danke. Wie lange sind Sie schon in der Firma?',['I have been here for about five years.','„have been“ plus „for“: Es dauert bis heute an.'],['I am here since five years.','Typischer Fehler. Dauer bis heute: „I have been here for five years.“'],['I was here for five years.','Das klingt, als wären Sie nicht mehr in der Firma.']],
+['Oh nice! Well, I think the meeting is about to start.','Oh, schön! Ich glaube, das Meeting fängt gleich an.',['Right, let us go in. We can talk more later.','Locker und freundlich beendet.'],['Yes, we see us later.','„Wir sehen uns“ heißt „See you later“.'],['I must go now, bye.','Verständlich, wirkt aber abrupt, und Sie gehen ja ins selbe Meeting.']]]},
+{id:'meeting',n:'Im Meeting',s:'Mitreden, zustimmen, widersprechen',i:'M4 14h16M6 14v5m12-5v5M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+p:[['Can I add something here?','Darf ich hier etwas ergänzen?'],
+['I see your point, but I have a concern.','Ich verstehe Ihren Punkt, habe aber Bedenken.','So widerspricht man höflich: erst Verständnis, dann „but“.'],
+['From my point of view, we need more time.','Aus meiner Sicht brauchen wir mehr Zeit.'],
+['I agree with you on that.','Da stimme ich Ihnen zu.','Nicht „I am agree“. „agree“ ist schon das Verb.'],
+['Could we come back to that later?','Könnten wir später darauf zurückkommen?'],
+['Let me sum up the main points.','Ich fasse die wichtigsten Punkte zusammen.']],
+d:[['So, what do you think about the new schedule?','Also, was halten Sie vom neuen Zeitplan?',['I think it is a good plan, but the test phase is too short.','Klare Meinung mit konkretem Grund.'],['I mean it is good, but the test phase is too short.','„Ich meine“ im Sinn von „ich finde“ heißt „I think“.'],['It makes no fun, the test phase is too short.','„Es macht keinen Spaß“ heißt „It is no fun“ und passt hier nicht.']],
+['How much more time would you need?','Wie viel mehr Zeit bräuchten Sie?',['About two more weeks, to be on the safe side.','„To be on the safe side“ heißt „sicherheitshalber“.'],['Until two weeks more.','„Until“ nennt einen Endpunkt, keine Dauer. Richtig: „two more weeks“.'],['We become two weeks more.','„become“ heißt „werden“. „Bekommen“ ist „get“.']],
+['That could be difficult. The customer expects it by the end of March.','Das könnte schwierig werden. Der Kunde erwartet es bis Ende März.',['I see your point. Could we deliver a first part by then?','Verständnis gezeigt und einen Vorschlag gemacht. „By then“ heißt „bis dahin“.'],['No, that goes not.','„Das geht nicht“ heißt „That is not possible“, und ein Vorschlag wirkt besser.'],['Could we deliver a first part until then?','Bei einer Frist sagt man „by then“. „Until“ steht für etwas, das bis dahin andauert.']]]},
+{id:'telefon',n:'Am Telefon',s:'Melden, verbinden, Nachricht aufnehmen',i:'M7 4l3 4-2 2c1 3 3 5 6 6l2-2 4 3-2 3C11 20 4 13 4 6z',
+p:[['Hello, this is Thomas speaking.','Hallo, hier spricht Thomas.','Am Telefon „this is …“, nicht „here is …“.'],
+['Could I speak to Ms Carter, please?','Könnte ich bitte mit Frau Carter sprechen?'],
+['I will put you through.','Ich verbinde Sie.'],
+['She is in a meeting at the moment.','Sie ist gerade in einer Besprechung.'],
+['Can I take a message?','Kann ich etwas ausrichten?'],
+['The line is bad, I can hardly hear you.','Die Verbindung ist schlecht, ich höre Sie kaum.','„hardly“ heißt „kaum“, nicht „hart“.']],
+d:[['Hello, this is Emma Carter. Could I speak to Mr Maier, please?','Hallo, hier ist Emma Carter. Könnte ich bitte mit Herrn Maier sprechen?',['I am afraid he is in a meeting. Can I take a message?','„I am afraid“ heißt hier „leider“.'],['He is not here. What do you want?','„What do you want?“ klingt unfreundlich. Besser: „How can I help?“'],['Moment please, he has a meeting.','„Moment please“ gibt es so nicht. Richtig: „One moment, please“.']],
+['Yes, please. Could he call me back today?','Ja, bitte. Könnte er mich heute zurückrufen?',['Of course. Could you give me your number, please?','Höflich und vollständig.'],['Of course. How is your number?','Man fragt „What is your number?“, nicht „How“.'],['Yes, he calls you back today.','Ein Versprechen am Telefon braucht „will“: „He will call you back.“']],
+['Sure, it is 0044 20 555 0182.','Klar, sie lautet 0044 20 555 0182.',['Let me read that back to you.','Zahlen zurücklesen ist am Telefon üblich und vermeidet Fehler.'],['I say it back again.','Die feste Wendung ist „Let me read that back to you.“'],['Okay, I have noticed it.','„noticed“ heißt „bemerkt“. Notiert: „I have written it down.“']]]},
+{id:'termine',n:'Termine',s:'Vereinbaren, verschieben, Fristen',i:'M5 7h14v12H5zM5 11h14M9 5v4m6-4v4',
+p:[['Are you available on Thursday morning?','Haben Sie am Donnerstagvormittag Zeit?'],
+['Could we move the meeting to next week?','Könnten wir das Treffen auf nächste Woche verschieben?'],
+['I need the documents by Friday.','Ich brauche die Unterlagen bis Freitag.','Frist: „by Friday“. „Until Friday“ wäre: die ganze Zeit bis Freitag.'],
+['Does two o’clock work for you?','Passt Ihnen zwei Uhr?'],
+['I am running about ten minutes late.','Ich verspäte mich um etwa zehn Minuten.'],
+['Something has come up, I have to cancel.','Mir ist etwas dazwischengekommen, ich muss absagen.']],
+d:[['Could we meet on Tuesday at half past two?','Könnten wir uns am Dienstag um halb drei treffen?',['Half past two works for me.','„Half past two“ ist 14:30 Uhr, also halb drei.'],['Sorry, half two is too early, but half past two is fine.','„Half two“ ist britisch für „half past two“, also dieselbe Uhrzeit.'],['Yes, I have time by Tuesday.','„By Tuesday“ heißt „bis spätestens Dienstag“. Richtig: „on Tuesday“.']],
+['Great. Could you send me the figures before that?','Super. Könnten Sie mir die Zahlen vorher schicken?',['Sure, you will have them by Monday evening.','Frist mit „by“ und Zusage mit „will“.'],['Sure, I send you them until Monday evening.','Zwei Fehler: Zusage mit „will“, Frist mit „by“.'],['Sure, I will send you the informations.','„information“ hat im Englischen keine Mehrzahl.']],
+['Perfect. And who else should join?','Perfekt. Und wer sollte noch dabei sein?',['I will invite my colleague from purchasing.','„Purchasing“ ist der Einkauf.'],['I will invite my chef.','„chef“ ist der Koch. Der Vorgesetzte ist „boss“ oder „manager“.'],['I will become my colleague.','„become“ heißt „werden“: Ich werde mein Kollege.']]]},
+{id:'probleme',n:'Probleme klären',s:'Fehler melden, Lösung anbieten',i:'M12 5l8 14H4zM12 10v4m0 2.5v.5',
+p:[['We have a problem with the delivery.','Wir haben ein Problem mit der Lieferung.'],
+['The machine is not working properly.','Die Maschine funktioniert nicht richtig.'],
+['I am sorry about the delay.','Die Verzögerung tut mir leid.'],
+['I will look into it right away.','Ich kümmere mich sofort darum.','„look into“ heißt „einer Sache nachgehen“.'],
+['What do you suggest?','Was schlagen Sie vor?'],
+['We will find a solution.','Wir werden eine Lösung finden.']],
+d:[['We were expecting your delivery yesterday. What happened?','Wir haben Ihre Lieferung gestern erwartet. Was ist passiert?',['I am sorry about the delay. I will look into it right away.','Entschuldigung und nächster Schritt: genau richtig.'],['That is not my beer.','Wörtlich übersetzte Redewendung. Wäre „not my problem“, und unhöflich.'],['Sorry, I look after it.','„look after“ heißt „betreuen“. Der Sache nachgehen: „look into it“.']],
+['When will we get the parts? Our production has stopped.','Wann bekommen wir die Teile? Unsere Produktion steht.',['I understand this is urgent. I will call you back within an hour.','Ernst genommen und eine klare Zusage gemacht.'],['Eventually you get them tomorrow.','„Eventually“ heißt „schließlich“. „Eventuell“ ist „possibly“.'],['You become them tomorrow.','„become“ heißt „werden“. Richtig: „You will get them tomorrow.“']],
+['All right. And how will you avoid this next time?','In Ordnung. Und wie vermeiden Sie das nächstes Mal?',['We will check our stock every week from now on.','Konkrete Maßnahme, „from now on“ heißt „ab jetzt“.'],['We will control our stock every week.','„control“ heißt „steuern“. Kontrollieren im Sinn von prüfen: „check“.'],['We make it next time better.','Wortstellung und Verb: „We will do better next time.“']]]},
+{id:'kunden',n:'Kunden und Besucher',s:'Empfangen, führen, beraten',i:'M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 19c0-4 3-6 7-6s7 2 7 6',
+p:[['Welcome to our company.','Willkommen in unserer Firma.','„Welcome to“, nicht „Welcome in“.'],
+['Please have a seat.','Bitte nehmen Sie Platz.'],
+['Let me show you around.','Ich führe Sie herum.'],
+['How can I help you?','Wie kann ich Ihnen helfen?'],
+['Let me explain how it works.','Ich erkläre Ihnen, wie es funktioniert.','Nicht „explain you“. „Explain it to you“ oder „explain how“.'],
+['Do you have any questions so far?','Haben Sie bis hierher Fragen?']],
+d:[['Good morning, I have an appointment with Ms Berger.','Guten Morgen, ich habe einen Termin bei Frau Berger.',['Good morning, welcome! I will let her know you are here.','„Let her know“ heißt „ihr Bescheid geben“.'],['Welcome in our company! She comes equal.','„Welcome to“, und „gleich“ heißt hier „in a moment“.'],['Good morning. Take place, please.','„take place“ heißt „stattfinden“. Richtig: „Please have a seat.“']],
+['Thank you. Is this where you build the machines?','Danke. Werden hier die Maschinen gebaut?',['Yes, exactly. Let me show you around.','Freundlich angeboten.'],['Yes, I explain you the hall.','„explain you“ geht nicht. „Let me show you the hall.“'],['Yes, here become the machines built.','Passiv bildet man mit „be“: „The machines are built here.“']],
+['Impressive! How long does it take to build one?','Beeindruckend! Wie lange dauert es, eine zu bauen?',['It takes about six weeks.','Dauer mit „it takes“.'],['It goes about six weeks.','Dauer drückt man mit „take“ aus: „It takes …“'],['It is ready in the near of six weeks.','„in the near“ gibt es nicht. Ungefähr: „about“.']]]},
+{id:'aufgaben',n:'Aufgaben und Projekte',s:'Stand berichten, um Hilfe bitten',i:'M5 7l1.5 1.5L9 6m3 1h7M5 13l1.5 1.5L9 12m3 1h7m-7 5h7',
+p:[['I am working on it right now.','Ich arbeite gerade daran.'],
+['We are on schedule.','Wir liegen im Zeitplan.'],
+['I have already finished the first part.','Den ersten Teil habe ich schon fertig.'],
+['Could you give me a hand with this?','Könntest du mir dabei helfen?'],
+['I will take care of it.','Ich kümmere mich darum.'],
+['Who is responsible for this project?','Wer ist für dieses Projekt verantwortlich?','Immer „responsible for“.']],
+d:[['Hi! How is the project going?','Hallo! Wie läuft das Projekt?',['We are on schedule. The first part is already finished.','Kurz, klar, mit Beleg.'],['We lie good in the time.','Wörtlich übersetzt. „Im Zeitplan“ heißt „on schedule“.'],['The project goes good.','Nach dem Verb steht „well“: „The project is going well.“']],
+['Good to hear. What are you working on now?','Gut zu hören. Woran arbeitest du gerade?',['I am testing the new software this week.','Was gerade läuft: „am …ing“.'],['I test the new software in the moment.','Gerade laufend: „I am testing“, und es heißt „at the moment“.'],['I am testing the new software since Monday.','Seit Montag bis jetzt: „I have been testing … since Monday.“']],
+['Do you need any help with that?','Brauchst du dabei Hilfe?',['Yes, could you give me a hand on Thursday?','„Give me a hand“ heißt „mir helfen“, locker und üblich.'],['Yes, could you help me by the tests?','„bei den Tests“ heißt „with the tests“.'],['Yes, you must help me on Thursday.','„You must“ klingt wie ein Befehl. Besser: „Could you …?“']]]}
+];
+const E=window.EPISODEN||[],AUD=window.AUDIO||{},ZT=window.ZEITEN||{};
+const P=[];[...T,...E].forEach(t=>t.p.forEach((p,i)=>P.push({k:t.id+i,t,en:p[0],de:p[1],tip:p[2]})));
+const byK=Object.fromEntries(P.map(p=>[p.k,p]));
+
+// ---------- Speicher ----------
+const KEY='jobenglisch1',D0={c:{},days:{},rate:1,mic:null,sess:null,dlg:{},pod:{},prate:1,de:true};
+let S={...D0};try{S={...D0,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GAP=[1,1,3,7,14,30];
+function grade(k,ok){const c=S.c[k]||{b:0,due:day(),last:''};
+  if(!ok){c.b=0;c.due=day();c.last=day()}
+  else{if(c.last!==day())c.b=Math.min(5,c.b+1);c.last=day();c.due=day(GAP[c.b])}
+  S.c[k]=c;save()}
+const due=()=>P.filter(p=>S.c[p.k]&&S.c[p.k].due<=day());
+const streak=()=>{let n=0,o=S.days[day()]?0:-1;while(S.days[day(o)]){n++;o--}return n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Ton ----------
+let tts=null,noAudio=false;
+window.claude?.use?.('tts').then(t=>{tts=t;if(t)noAudio=false}).catch(()=>{});
+const clip=new Audio(),pod=new Audio();pod.preload='none';
+async function speak(text,slow){
+  const rate=Math.max(.6,S.rate*(slow?.75:1));pod.pause();
+  if(AUD[text]){try{clip.pause();clip.src='audio/'+AUD[text];clip.defaultPlaybackRate=clip.playbackRate=rate;await clip.play();noAudio=false;return}
+    catch(e){if(e.name==='NotAllowedError'||e.name==='AbortError')return}}
+  if(tts){try{await tts.speak(text,{language:'en',rate:Math.max(.7,rate)});return}catch(e){if(e?.code!=='not_granted')return;tts=null}}
+  const ss=window.speechSynthesis;
+  if(ss&&window.SpeechSynthesisUtterance){
+    ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;
+    const v=ss.getVoices().find(v=>/^en/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}
+    u.onerror=e=>{if(!/interrupt|cancel/.test(e.error))audioGone()};ss.speak(u);return}
+  audioGone()}
+function audioGone(){if(!noAudio){noAudio=true;if(S.sess&&!S.sess.done)draw()}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micOK=()=>SR&&S.mic!==false;
+let rec=null;
+const norm=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\bi'll\b/g,'i will').replace(/\bwe'll\b/g,'we will').replace(/\bi've\b/g,'i have').replace(/\bshe's\b/g,'she is').replace(/\bwe're\b/g,'we are').replace(/\bisn't\b/g,'is not').replace(/\bmiss\b|\bmrs\b/g,'ms').replace(/\b2\b/g,'two').replace(/\b10\b/g,'ten').replace(/\b5\b/g,'five').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function hits(target,said){const a=target.split(' '),n=a.map(w=>norm(w).join('')),b=norm(said),m=n.length,q=b.length;
+  const L=Array.from({length:m+1},()=>Array(q+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=q-1;j>=0;j--)L[i][j]=n[i]===b[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
+  const r=Array(m).fill(false);let i=0,j=0;while(i<m&&j<q){if(n[i]===b[j]){r[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return a.map((w,i)=>[w,r[i]])}
+
+// ---------- Übungen ----------
+// Aufgabe: {y:'listen'|'build'|'speak'|'talk', k, ...Zustand}
+const mk=(y,k)=>{const p=byK[k],q={y,k};
+  if(y==='listen')q.o=shuf([k,...shuf(p.t.p.map((_,i)=>p.t.id+i).filter(x=>x!==k)).slice(0,2)]);
+  if(y==='build'){q.w=shuf(words(p.en).map((w,i)=>[w,i]));q.pick=[]}
+  return q};
+const words=s=>s.replace(/[.,?!]/g,'').split(' ').map((w,i)=>i||w==='I'?w:w.toLowerCase());
+const active=n=>micOK()&&n%2?'speak':micOK()?'build':n%3===2?'speak':'build';
+function start(q,title,from){pod.pause();S.sess={q,i:0,ok:0,n:0,title,from};save();draw();auto()}
+function daily(){const d=shuf(due()).slice(0,6),neu=P.filter(p=>!S.c[p.k]).slice(0,Math.max(2,5-d.length));
+  let q=d.map((p,i)=>mk(S.c[p.k].b>1&&i%2?'listen':active(i),p.k));
+  neu.forEach(p=>q.push(mk('listen',p.k)));neu.forEach((p,i)=>q.push(mk(active(i),p.k)));
+  if(!q.length)q=shuf(P).slice(0,8).map((p,i)=>mk(active(i),p.k));
+  start(q,'Heutige Runde','today')}
+function learn(t){const k=t.p.map((_,i)=>t.id+i),q=[];
+  for(let a=0;a<6;a+=3){const g=k.slice(a,a+3);g.forEach(x=>q.push(mk('listen',x)));g.forEach((x,i)=>q.push(mk(active(i),x)))}
+  start(q,t.n,(t.w?'p:':'t:')+t.id)}
+function talk(t){start(t.d.map((_,j)=>({y:'talk',t:t.id,j,o:shuf([0,1,2])})),'Dialog: '+t.n,'t:'+t.id)}
+const cur=()=>S.sess.q[S.sess.i];
+const heard=q=>q.y==='talk'?T.find(t=>t.id===q.t).d[q.j][0]:byK[q.k].en;
+function auto(){const s=S.sess;if(!s||s.done)return;const q=cur();if(q.y==='listen'||q.y==='talk')speak(heard(q))}
+function answer(ok){const s=S.sess,q=cur();q.res=ok;s.n++;if(ok)s.ok++;
+  if(q.k){grade(q.k,ok);if(!ok&&!q.again){const r=mk(q.y,q.k);r.again=true;s.q.push(r)}}
+  save();draw();document.getElementById('next')?.focus({preventScroll:true});document.querySelector('.fb')?.scrollIntoView({block:'end'})}
+function next(){const s=S.sess;stopAll();s.i++;
+  if(s.i>=s.q.length){s.done=true;S.days[day()]=(S.days[day()]||0)+s.n;if(s.q[0].y==='talk')S.dlg[s.q[0].t]=Math.max(S.dlg[s.q[0].t]||0,s.ok)}
+  save();draw();document.getElementById('app').scrollTop=0;auto()}
+function stopAll(){clip.pause();try{tts?.stop()}catch{}try{window.speechSynthesis?.cancel()}catch{}if(rec){const r=rec;rec=null;try{r.abort()}catch{}}}
+function listenMic(){if(rec){rec.stop();return}
+  try{tts?.stop()}catch{}window.speechSynthesis?.cancel();clip.pause();
+  const q=cur(),r=new SR();rec=r;r.lang='en-GB';r.interimResults=false;r.maxAlternatives=3;q.msg='';
+  r.onresult=e=>{if(rec!==r)return;rec=null;let best=null;
+    for(const alt of e.results[0]){const h=hits(byK[q.k].en,alt.transcript),n=h.filter(x=>x[1]).length/h.length;if(!best||n>best.n)best={h,n,said:alt.transcript}}
+    S.mic=true;q.h=best.h;q.said=best.said;answer(best.n>=.75)};
+  r.onerror=e=>{if(rec!==r)return;rec=null;
+    if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){S.mic=false;q.msg='Das Mikrofon ist hier nicht verfügbar. Sprich laut und vergleiche selbst.';save()}
+    else q.msg=e.error==='no-speech'?'Ich habe nichts gehört. Noch einmal?':'Das hat nicht geklappt. Noch einmal?';draw()};
+  r.onend=()=>{if(rec===r){rec=null;draw()}};
+  try{r.start()}catch{rec=null}draw()}
+
+// ---------- Podcast ----------
+let ep=null,on=null; // ep = geöffnete Folge, on = geladene Folge
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function load(id){if(on===id)return;on=id;pod.src='audio/'+id+'.mp3';const t=S.pod[id]?.t||0;pod.addEventListener('loadedmetadata',()=>{if(on===id&&t&&pod.currentTime<1)pod.currentTime=t},{once:true});
+  if('mediaSession' in navigator&&window.MediaMetadata){const e=E.find(e=>e.id===id);navigator.mediaSession.metadata=new MediaMetadata({title:e.n,artist:'Job-Englisch',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    const m=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch{}};m('play',()=>pod.play());m('pause',()=>pod.pause());m('seekbackward',()=>jump(-10));m('seekforward',()=>jump(10))}}
+async function playPod(at){clip.pause();if(on!==ep){load(ep)}
+  if(at!=null){if(pod.readyState)pod.currentTime=at;else pod.addEventListener('loadedmetadata',()=>{pod.currentTime=at},{once:true})}
+  pod.defaultPlaybackRate=pod.playbackRate=S.prate;
+  try{await pod.play()}catch(e){if(e.name!=='AbortError'){const m=document.getElementById('pmsg');if(m)m.textContent='Die Folge konnte nicht geladen werden. Prüfe deine Internetverbindung.'}}}
+const jump=d=>{if(on===ep||!ep)pod.currentTime=Math.max(0,Math.min(pod.duration||0,pod.currentTime+d))};
+let lastLn=-1,lastSave=0;
+function tick(){if(!on)return;const t=pod.currentTime;
+  if(Math.abs(t-lastSave)>5&&t>0){lastSave=t;S.pod[on]={...S.pod[on],t};save()}
+  if(ep!==on||S.sess||tab!=='pods')return;
+  const sk=document.getElementById('seek');if(!sk)return;sk.value=t;document.getElementById('now').textContent=mm(t);
+  const z=ZT[on].z;let i=z.length-1;while(i>0&&z[i][0]>t+.05)i--;
+  if(i!==lastLn){lastLn=i;document.querySelectorAll('.ln').forEach((e,n)=>e.classList.toggle('on',n===i));
+    if(!pod.paused){const a=document.getElementById('app'),l=document.querySelector('.ln.on'),b=l.getBoundingClientRect(),h=a.getBoundingClientRect();if(b.bottom>h.bottom-40||b.top<h.top+230)a.scrollTop+=b.top-h.top-240}}}
+function ppIcon(){const b=document.getElementById('pp');if(!b)return;const p=on===ep&&!pod.paused;b.innerHTML=ic(p?PAUSE:PLAY,34);b.setAttribute('aria-label',p?'Pause':'Abspielen')}
+pod.addEventListener('timeupdate',tick);pod.addEventListener('seeked',tick);pod.addEventListener('play',ppIcon);pod.addEventListener('pause',ppIcon);
+pod.addEventListener('ended',()=>{S.pod[on]={t:0,done:true};S.days[day()]=(S.days[day()]||0)+1;save();ppIcon()});
+
+// ---------- Ansichten ----------
+let tab='today',topic=null;
+const ic=(d,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const SND='M4 10v4h3l5 4V6L7 10zM15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11',PLAY='M8 5l11 7-11 7z',PAUSE='M8 5v14M16 5v14',BACK='M15 5l-7 7 7 7',X='M6 6l12 12M18 6L6 18',MIC='M12 4a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v3';
+const prog=t=>t.p.filter((_,i)=>(S.c[t.id+i]?.b||0)>=1).length;
+const views={
+today(){const n=new Date(),nx=E.find(e=>!S.pod[e.id]?.done)||E[0],p=P[Math.floor((Date.now()-n.getTimezoneOffset()*6e4)/864e5)%P.length],st=streak(),d=due().length;
+ return `<div class="hero"><div class="w"><div class="top"><h1>Job-Englisch</h1></div>
+ <div class="bub"><span>Satz des Tages</span><b lang="en">${p.en}</b><p>${p.de}</p><button data-a="say" data-v="${p.k}">${ic(SND)}Anhören</button></div>
+ <button class="main" data-a="daily">${S.days[day()]?'Noch eine Runde':'Heutige Runde starten'}</button></div></div>
+ <div class="w"><section><h2>Zum Zuhören</h2><button class="row" data-a="ep" data-v="${nx.id}">${ic(PLAY,36)}<span>${nx.n}<small>${nx.s}</small></span><small>${mm(ZT[nx.id].d)} min</small></button></section>
+ <section><h2>${st?`${st} ${st>1?'Tage':'Tag'} in Folge geübt`:'Deine Woche'}</h2>
+ <div class="days">${[-6,-5,-4,-3,-2,-1,0].map(o=>{const x=new Date();x.setDate(x.getDate()+o);return `<i class="${S.days[day(o)]?'on':''}">${['So','Mo','Di','Mi','Do','Fr','Sa'][x.getDay()]}</i>`}).join('')}</div>
+ <div class="nums"><div><b>${Object.keys(S.c).length}</b><span class="mute">Sätze geübt</span></div><div><b>${P.filter(p=>(S.c[p.k]?.b||0)>=3).length}</b><span class="mute">sitzen sicher</span></div><div><b>${d}</b><span class="mute">heute fällig</span></div></div></section>
+ <section><h2>Einstellungen</h2><div class="set"><span>Sprechtempo</span><div class="seg">${[[.8,'Langsam'],[1,'Normal'],[1.2,'Schnell']].map(([r,l])=>`<button data-a="rate" data-v="${r}" aria-pressed="${S.rate===r}">${l}</button>`).join('')}</div></div>
+ ${SR?`<div class="set"><span>Aussprache mit Mikrofon prüfen</span><div class="seg"><button data-a="mic" data-v="1" aria-pressed="${S.mic!==false}">An</button><button data-a="mic" data-v="0" aria-pressed="${S.mic===false}">Aus</button></div></div>`:''}
+ <p class="mute" style="padding:14px 0 24px">Dein Fortschritt wird nur auf diesem Gerät gespeichert.</p></section></div>`},
+topics(){if(topic){const t=T.find(t=>t.id===topic);return `<div class="w"><section><button class="back" data-a="top" data-v="" aria-label="Zurück zu allen Situationen">${ic(BACK)}</button><h1 style="font-size:32px">${t.n}</h1><p class="mute" style="margin:6px 0 18px">${t.s}</p>
+ <div class="opts" style="margin-bottom:26px"><button class="main" style="text-align:center;font-weight:600;border:0" data-a="learn">Sätze lernen</button><button class="sec" style="text-align:center;font-weight:600;border-color:var(--ink)" data-a="talk">Dialog üben${S.dlg[t.id]!=null?` (Bestwert ${S.dlg[t.id]} von ${t.d.length})`:''}</button></div>
+ <h2>Die Sätze</h2>${t.p.map((p,i)=>`<button class="row" data-a="say" data-v="${t.id+i}">${ic(SND)}<span><span lang="en">${p[0]}</span><small>${p[1]}</small></span></button>`).join('')}</section></div>`}
+ return `<div class="w"><section><h1 style="font-size:32px;margin-bottom:10px">Situationen</h1>${T.map(t=>`<button class="row" data-a="top" data-v="${t.id}">${ic(t.i,36)}<span>${t.n}<small>${t.s}</small></span><small>${prog(t)} von 6</small></button>`).join('')}</section></div>`},
+pods(){if(ep){const e=E.find(e=>e.id===ep),z=ZT[ep],t=on===ep?pod.currentTime:S.pod[ep]?.t||0;lastLn=-1;
+ return `<div class="w"><section><button class="back" data-a="ep" data-v="" aria-label="Zurück zu allen Folgen">${ic(BACK)}</button><h1 style="font-size:32px">${e.n}</h1><p class="mute" style="margin:6px 0 16px">${e.s}</p>
+ <div class="ply"><div class="ctl"><button data-a="jump" data-v="-10" aria-label="10 Sekunden zurück">−10 s</button><button class="pp" id="pp" data-a="pp"></button><button data-a="jump" data-v="10" aria-label="10 Sekunden vor">+10 s</button></div>
+ <input type="range" id="seek" min="0" max="${z.d}" step="1" value="${t}" aria-label="Position"><div class="t"><span id="now">${mm(t)}</span><span id="pmsg" role="status"></span><span>${mm(z.d)}</span></div></div>
+ <div class="set"><span>Tempo</span><div class="seg">${[[.8,'Langsamer'],[1,'Langsam'],[1.2,'Normal']].map(([r,l])=>`<button data-a="prate" data-v="${r}" aria-pressed="${S.prate===r}">${l}</button>`).join('')}</div></div>
+ <div class="set" style="margin-bottom:12px"><span>Deutsch mitlesen</span><div class="seg"><button data-a="de" data-v="1" aria-pressed="${S.de}">An</button><button data-a="de" data-v="" aria-pressed="${!S.de}">Aus</button></div></div>
+ <div class="${S.de?'':'hide'}">${z.z.map(l=>`<button class="ln ${l[4]?'rep':''}" data-a="line" data-v="${l[0]}"><span lang="en">${l[2]}</span><small>${l[3]}</small></button>`).join('')}</div></section>
+ <section><h2>Wörter aus dieser Folge</h2>${e.w.map(w=>`<button class="row" data-a="word" data-v="${w[0]}">${ic(SND)}<span><span lang="en">${w[0]}</span><small>${w[1]}</small></span></button>`).join('')}
+ <button class="main" style="margin:22px 0" data-a="learnep">Sätze der Folge üben</button></section></div>`}
+ return `<div class="w"><section><h1 style="font-size:32px;margin-bottom:8px">Podcasts</h1><p class="mute">Langsam gesprochen, zum Mitlesen. Am Ende jeder Folge sprichst du sechs Sätze nach.</p>${E.map(e=>`<button class="row" data-a="ep" data-v="${e.id}">${ic(PLAY,36)}<span>${e.n}<small>${e.s}</small></span><small>${S.pod[e.id]?.done?'gehört':mm(ZT[e.id].d)+' min'}</small></button>`).join('')}<p class="mute" style="padding:14px 0 24px">Die Stimmen sind computererzeugt.</p></section></div>`},
+cards(){const l=P.filter(p=>S.c[p.k]).sort((a,b)=>S.c[a.k].b-S.c[b.k].b);
+ return `<div class="w"><section><h1 style="font-size:32px;margin-bottom:10px">Meine Sätze</h1>${l.length?`<p class="mute">Unsichere Sätze stehen oben und kommen öfter dran.</p>${l.map(p=>`<button class="row" data-a="say" data-v="${p.k}">${ic(SND)}<span><span lang="en">${p.en}</span><small>${p.de}</small></span><span class="bar" style="width:52px" role="img" aria-label="Stufe ${S.c[p.k].b} von 5"><i style="width:${S.c[p.k].b*20}%"></i></span></button>`).join('')}`:`<p style="margin:12px 0 20px">Hier sammeln sich die Sätze, die du geübt hast. Starte deine erste Runde, sie dauert etwa fünf Minuten.</p><button class="main" data-a="daily">Runde starten</button>`}</section></div>`}
+};
+const fb=(ok,h,html)=>`<div class="fb ${ok?'':'bad'}" role="status"><h3>${h}</h3>${html}<button class="main" id="next" data-a="next">Weiter</button></div>`;
+const sol=p=>`<p lang="en"><b>${p.en}</b></p><p>${p.de}</p>${p.tip?`<p class="mute">${p.tip}</p>`:''}`;
+const aud=`<div class="aud"><button data-a="play">${ic(SND)}Anhören</button><button data-a="slow">${ic(SND)}Langsam</button></div>`;
+function exercise(){const s=S.sess;
+ if(s.done)return `<div class="w ex"><div class="body" style="justify-content:center"><h1 style="font-size:44px">${s.ok} von ${s.n} richtig</h1><p>${s.ok===s.n?'Fehlerfrei. Diese Sätze kommen erst in ein paar Tagen wieder.':'Was noch wackelt, kommt in der nächsten Runde wieder dran.'}</p></div><button class="main" data-a="quit">Fertig</button></div>`;
+ const q=cur(),r=q.res,done=r!==undefined;let b='';
+ if(q.y==='talk'){const t=T.find(t=>t.id===q.t),d=t.d[q.j];
+  const show=done||q.show||noAudio;
+  b=`<h2>Was antwortest du?</h2>${q.j?`<div class="say me" lang="en">${t.d[q.j-1][2][0]}</div>`:''}<div class="say">${show?`<span lang="en">${d[0]}</span>`:'Hör zu …'}${done?`<p class="mute" style="font-family:Inter,sans-serif;margin-top:6px">${d[1]}</p>`:''}</div>${noAudio?'':aud}${show?'':`<button class="mute" data-a="show">Text anzeigen</button>`}
+  <div class="opts">${q.o.map(i=>`<button lang="en" data-a="opt" data-v="${i}" ${done?'disabled':''} class="${done?(i===0?'ok':i===q.c?'no':''):''}">${d[2+i][0]}</button>`).join('')}</div>${done?fb(r,r?'Passt!':'Lieber anders',`<p>${d[2+q.c][1]}</p>`):''}`}
+ else{const p=byK[q.k];
+ if(q.y==='listen')b=`<h2>Was bedeutet das?</h2>${noAudio?`<div class="say" lang="en">${p.en}</div>`:aud}${!done&&q.show&&!noAudio?`<div class="say" lang="en">${p.en}</div>`:''}
+  <div class="opts">${q.o.map(k=>`<button data-a="opt" data-v="${k}" ${done?'disabled':''} class="${done?(k===q.k?'ok':k===q.c?'no':''):''}">${byK[k].de}</button>`).join('')}</div>${done?fb(r,r?'Richtig gehört':'Nicht ganz',sol(p)):q.show||noAudio?'':`<button class="mute" data-a="show">Text anzeigen</button>`}`;
+ if(q.y==='build')b=`<h2>Wie sagst du das auf Englisch?</h2><div class="say">${p.de}</div><div class="slot" lang="en" aria-label="Deine Antwort">${q.pick.map((i,n)=>`<button data-a="unpick" data-v="${n}" ${done?'disabled':''}>${q.w[i][0]}</button>`).join('')}</div>
+  ${done?fb(r,r?'Richtig':'So wäre es richtig',sol(p)+`<button class="sec" data-a="play">Anhören und nachsprechen</button>`):`<div class="tiles" lang="en">${q.w.map((w,i)=>`<button data-a="pick" data-v="${i}" ${q.pick.includes(i)?'disabled':''}>${w[0]}</button>`).join('')}</div><button class="main" data-a="check" style="margin-top:auto" ${q.pick.length===q.w.length?'':'disabled'}>Prüfen</button>`}`;
+ if(q.y==='speak'){b=`<h2>Sag es laut auf Englisch</h2><div class="say">${p.de}</div>${q.msg?`<p role="status">${q.msg}</p>`:''}`;
+  if(done)b+=fb(r,q.h?(r?'Gut verstanden':'Noch nicht ganz'):(r?'Sehr gut':'Kommt gleich noch einmal'),`${q.h?`<p lang="en"><b>${q.h.map(([w,o])=>o?w:`<span class="miss">${w}</span>`).join(' ')}</b></p><p class="mute">Erkannt wurde: ${esc(q.said)}</p>`:sol(p)}<button class="sec" data-a="play">Anhören und nachsprechen</button>`);
+  else if(q.open)b+=`<div class="say me" lang="en">${p.en}</div>${noAudio?'':aud}<p>Hast du es so oder so ähnlich gesagt?</p><div class="two"><button class="sec" data-a="self" data-v="0">Noch nicht</button><button class="main" data-a="self" data-v="1">Ja</button></div>`;
+  else b+=micOK()?`<button class="mic ${rec?'on':''}" data-a="rec" aria-label="${rec?'Aufnahme beenden':'Aufnahme starten'}">${ic(MIC,48)}</button><p style="text-align:center">${rec?'Ich höre zu …':'Antippen und sprechen'}</p><button class="mute" data-a="open">Ohne Mikrofon üben</button>`:`<button class="main" data-a="open" style="margin-top:auto">Lösung zeigen</button>`}}
+ return `<div class="w ex"><div class="exh"><button class="back" data-a="quit" aria-label="Übung beenden">${ic(X)}</button><div class="bar" role="img" aria-label="Aufgabe ${s.i+1} von ${s.q.length}"><i style="width:${(s.i+(done?1:0))/s.q.length*100}%"></i></div></div>${noAudio&&q.y!=='build'?'<p class="mute">Ton ist hier gerade nicht verfügbar, deshalb siehst du den Text.</p>':''}<div class="body">${b}</div></div>`}
+function draw(){const a=document.getElementById('app'),nav=document.getElementById('nav');
+ nav.hidden=!!S.sess;nav.style.display=S.sess?'none':'';
+ a.innerHTML=S.sess?exercise():views[tab]();
+ nav.querySelectorAll('button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));ppIcon();tick()}
+const go=()=>{draw();document.getElementById('app').scrollTop=0};
+const act={
+ tab(v){tab=v;topic=ep=null;go()},ep(v){tab='pods';ep=v||null;go()},pp(){on===ep&&!pod.paused?pod.pause():playPod()},
+ jump(v){jump(+v)},prate(v){S.prate=+v;pod.defaultPlaybackRate=pod.playbackRate=S.prate;save();draw()},de(v){S.de=!!v;save();draw()},line(v){playPod(+v)},word(v){speak(v)},learnep(){learn(E.find(e=>e.id===ep))},top(v){topic=v||null;go()},daily,
+ learn(){learn(T.find(t=>t.id===topic))},talk(){talk(T.find(t=>t.id===topic))},
+ say(v){speak(byK[v].en)},rate(v){S.rate=+v;save();draw();speak('How can I help you?')},mic(v){S.mic=v==='1'?null:false;save();draw()},
+ play(){speak(heard(cur()))},slow(){speak(heard(cur()),true)},show(){cur().show=true;save();draw()},
+ opt(v){const q=cur();if(q.res!==undefined)return;if(q.y==='talk'){q.c=+v;answer(q.c===0)}else{q.c=v;answer(v===q.k)}},
+ pick(v){cur().pick.push(+v);save();draw()},unpick(v){cur().pick.splice(+v,1);save();draw()},
+ check(){const q=cur();answer(q.pick.map(i=>q.w[i][0]).join(' ')===words(byK[q.k].en).join(' '))},
+ rec:listenMic,open(){stopAll();cur().open=true;save();draw();speak(heard(cur()))},self(v){answer(v==='1')},
+ next,quit(){stopAll();const f=S.sess.from;S.sess=null;save();if(f.startsWith('t:')){tab='topics';topic=f.slice(2)}else if(f.startsWith('p:')){tab='pods';ep=f.slice(2)}else tab='today';go()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id==='seek'){if(on!==ep)load(ep);if(pod.readyState)pod.currentTime=+e.target.value;else playPod(+e.target.value)}});
+if('serviceWorker' in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,tab,topic,ep}));
+const boot=d=>{if(d?.S){S=d.S;tab=d.tab;topic=d.topic;ep=d.ep||null}draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

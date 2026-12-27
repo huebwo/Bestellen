@@ -38,3 +38,12 @@ Werte über 30 Klicks/s lehnt der Server als unrealistisch ab.
    `https://DEINE-ADRESSE.netlify.app/api/reset?key=DEIN-PASSWORT`
 
 Alle Einträge werden gelöscht, und die gespeicherten Werte auf den Geräten der Spieler starten wieder bei 0.
+
+## Job-Englisch (`public/englisch/`)
+
+Lern-App für Englisch im Beruf, erreichbar unter `/englisch/`.
+
+- `index.html` – die App; Sätze und Dialoge stehen oben im Skript
+- `podcasts.js` – Texte der Podcast-Folgen, `audio.js` – Zuordnung Text → Audiodatei und Zeiten (automatisch erzeugt)
+- `audio/` – Sprachdateien, erzeugt mit dem Sprachmodell Kokoro 82M (Apache-2.0)
+- `sw.js`, `manifest.webmanifest` – damit die App installierbar ist und offline läuft
