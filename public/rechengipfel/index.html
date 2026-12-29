@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rechengipfel</title>
+<meta name="claude:search" content="Rechengipfel ist ein deutsches Rechenspiel, ein Mathe-Trainer mit 15 Stufen von Plus bis 20 bis zu Gleichungen. Mit jeder richtigen Antwort klettert eine Gams den Berg hinauf, bei Fehlern wird der Rechenweg erklärt. Dazu gibt es eine 60-Sekunden-Runde und eine Runde mit den eigenen Fehlern. Alpenlandschaft in Türkis, Weiß und Rot, Kopfrechnen lernen, math game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b252b);--ink:light-dark(#0d2f36,#eaf7f5);--soft:light-dark(#44646a,#a9c6c8);--key:light-dark(#dcf1ef,#17424a);--line:light-dark(#c5dfdd,#24535b);--red:light-dark(#d42a2f,#ff6b63);--onred:light-dark(#fff,#2b0503);--ok:light-dark(#17723c,#7fe0a0);
+--s1:light-dark(#6cc9d3,#071a2c);--s2:light-dark(#fff1bf,#23606b);--far:light-dark(#a5dbd6,#1c4f5b);--mid:light-dark(#62b1b3,#143f4b);--rock:light-dark(#1f747d,#0e3039);--lit:light-dark(#3a959b,#1b4f5a);--snow:light-dark(#fff,#d5ecef);--grass:light-dark(#5fae4a,#1d4a35);--grass2:light-dark(#48933a,#143828);--sun:light-dark(#ffcf3f,#f3f0d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,8vw,50px);line-height:1.05;font-weight:800}h2{font-size:32px;line-height:1.05;font-weight:800}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.main{background:var(--red);color:var(--onred);font-weight:700;border-radius:14px;padding:12px 20px}
+.sec{background:var(--key);font-weight:700;border-radius:14px;padding:12px 20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:100%;display:flex;flex-direction:column}
+#sc{position:relative;overflow:hidden;background:var(--s1);height:clamp(230px,44vh,420px);flex:none}
+#sc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#gams{transition:transform .5s cubic-bezier(.3,1.5,.6,1)}
+#top{position:absolute;top:0;left:0;right:0;padding:14px max(16px,calc(50% - 380px));color:light-dark(#0d2f36,#fff)}
+#top p{font-weight:500;max-width:15em}
+.play #app{height:100%}.play #sc{flex:1 1 0;height:auto;min-height:90px}
+.wrap{width:100%;max-width:792px;margin:0 auto;padding:18px 16px 32px}
+</style>
+<div id="app">
+<div id="sc">
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient>
+<clipPath id="mt"><path d="M-60 210L20 180 70 165 110 142 150 132 190 104 230 92 265 66 300 54 322 36 352 74 380 98 420 150 480 210Z"/></clipPath></defs>
+<rect x="-1500" y="0" width="3400" height="210" fill="url(#sky)"/>
+<circle cx="236" cy="38" r="15" fill="var(--sun)"/>
+<path d="M-1500 210V130L-1200 80-900 140-600 74-380 128-200 82-70 120 20 84 90 118 160 88 260 130 400 78 520 122 700 70 900 130 1200 84 1900 130V210Z" fill="var(--far)"/>
+<path d="M-1500 210V160L-1000 120-700 166-420 116-160 160-40 122 80 160 220 130 420 120 560 92 760 158 1000 110 1400 160 1900 120V210Z" fill="var(--mid)"/>
+<g clip-path="url(#mt)"><rect x="-60" y="0" width="560" height="210" fill="var(--rock)"/>
+<path d="M-60 210L20 180 70 165 110 142 150 132 190 104 230 92 265 66 300 54 322 36 316 70 296 92 304 116 262 146 250 176 200 210Z" fill="var(--lit)"/>
+<path d="M255 60L322 30 372 92 352 84 344 96 330 78 318 94 306 74 290 84 280 68 262 78Z" fill="var(--snow)"/></g>
+<g id="dots"></g>
+<path d="M322 37V14" stroke="var(--ink)" stroke-width="2"/><path d="M322 14l17 5-17 6z" fill="var(--red)"/>
+<path d="M-1500 210V176C-900 160-500 192-60 186 40 178 90 190 180 188 280 184 330 178 460 184 900 196 1300 164 1900 180V210Z" fill="var(--grass)"/>
+<path d="M-1500 210V194C-800 184-300 202 60 194 240 192 420 200 640 194 1100 186 1500 198 1900 192V210Z" fill="var(--grass2)"/>
+<g id="gams"><g transform="translate(-17 -29)">
+<path d="M8 19L6 29M13 20L13 29M23 20L22 29M27 18L30 28" stroke="#4a2c1a" stroke-width="3" stroke-linecap="round"/>
+<path d="M4 14C5 8 13 8 19 9 25 9 30 11 29 16 28 22 20 22 13 22 7 22 3 20 4 14Z" fill="#a9683a"/><path d="M5 17C9 21 20 20 28 18 26 22 20 22 13 22 8 22 5 20 5 17Z" fill="#7f4a27"/>
+<path d="M4 13L1 10" stroke="#4a2c1a" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 13L27 2 35 2C40 4 41 8 39 10L33 11 29 17Z" fill="#a9683a"/><path d="M33 7L40 6C41 9 39 11 36 11Z" fill="#fff3df"/>
+<path d="M29 2C29-4 26-7 22-6M32 2C33-5 30-9 26-9" fill="none" stroke="#33211a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="33.5" cy="5.4" r="1.3" fill="#1c100a"/><path d="M23 9L31 13 29 17 21 13Z" fill="#e2353a"/><path d="M23 13L18 18 23 19Z" fill="#c0262b"/></g></g>
+</svg>
+<div id="top"><h1>Rechengipfel</h1><p id="sub"></p></div>
+</div>
+
+<style>
+#quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#quick button{flex:1 1 210px}
+#lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px;margin-top:8px}
+#lv button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+#lv b{width:44px;height:44px;border-radius:50%;background:var(--key);display:grid;place-items:center;font-weight:800;font-size:18px}
+#lv .d b{background:var(--rock);color:#fff}#lv .n b{background:var(--red);color:var(--onred)}
+#lv strong{display:block;font-weight:700;line-height:1.25}#lv small{font-size:14px;color:var(--soft)}
+.st{display:inline-flex;gap:2px}.st svg{width:18px;height:18px;fill:var(--line)}.st .on{fill:var(--red)}
+#note{font-size:14px;color:var(--soft);margin-top:20px}
+</style>
+<main id="home" class="wrap">
+<div id="quick"><button class="main" id="go"></button><button class="sec" id="fast"></button><button class="sec" id="err"></button></div>
+<h2>Alle Stufen</h2>
+<div id="lv"></div>
+<p id="note">Jede Stufe ist frei wählbar. Dein Fortschritt bleibt in diesem Browser auf diesem Gerät gespeichert.</p>
+</main>
+
+<style>
+#play{width:100%;max-width:560px;margin:0 auto;padding:8px 16px 14px;flex:none}
+#bar{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}#bar span{flex:1}#bar button{padding:0 12px;font-weight:700}
+#q{font-size:clamp(30px,9.5vw,46px);font-weight:800;line-height:1.2;text-align:center;min-height:60px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .25em}
+#q.long{font-size:21px;font-weight:700;line-height:1.35;display:block;padding:4px 0}
+.f{display:inline-grid;text-align:center;font-size:.68em;line-height:1.1;vertical-align:middle}.f i{font-style:normal;padding:0 .2em}.f i+i{border-top:3px solid}
+#in{font-size:32px;font-weight:800;text-align:center;height:52px;line-height:46px;border:3px solid var(--line);border-radius:14px;margin:6px 0 10px}
+#in.ok{border-color:var(--ok);color:var(--ok)}#in.no{border-color:var(--red);color:var(--red)}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pad button{background:var(--key);border-radius:12px;font-size:23px;font-weight:700;height:clamp(44px,7.2vh,58px);user-select:none;-webkit-user-select:none}
+#pad button:active{transform:scale(.95)}#pad .w{grid-column:span 2}#pad .go{background:var(--red);color:var(--onred)}
+#ex{display:grid;gap:10px;font-size:17px;padding-bottom:4px}#ex b{font-size:20px}
+#tip{background:var(--key);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:8px}
+</style>
+<main id="play" hidden>
+<div id="bar"><button id="quit">Beenden</button><span id="info"></span><button id="tb">Tipp</button></div>
+<p id="tip" hidden></p>
+<div id="q" aria-live="polite"></div>
+<div id="in" role="status"></div>
+<div id="pad"></div>
+<div id="ex" hidden><b id="exa"></b><p id="exw"></p><button class="main" id="next">Weiter</button></div>
+</main>
+
+<style>#end{text-align:center;display:grid;gap:14px;max-width:460px}#end .st{justify-content:center}#end .st svg{width:52px;height:52px}#end p{font-size:18px}</style>
+<main id="end" class="wrap" hidden><h2 id="eh"></h2><div class="st" id="es"></div><p id="et"></p><button class="main" id="e1"></button><button class="sec" id="e2">Nochmal</button><button class="sec" id="e3">Zur Übersicht</button></main>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const r=n=>Math.round(n*1000)/1000,m=n=>String(r(n)).replace('.',',').replace('-','−'),k=n=>n<0?`(${m(n)})`:m(n);
+const F=(a,b)=>`<span class="f"><i>${a}</i><i>${b}</i></span>`;
+const T=(q,a,e,l)=>({q,a:r(a),e,l:l?1:0});
+// Schritt für Schritt: Hunderter, Zehner, Einer
+const steps=(a,b,s)=>{let c=a,o=[];for(const p of[100,10,1]){const d=Math.floor(b/p)%10*p;if(d){o.push(`${m(c)} ${s>0?'+':'−'} ${d} = ${m(c+s*d)}`);c+=s*d}}return'In Schritten: '+o.join(', dann ')+'.'};
+const L=[
+['Plus bis 20','Zahlen zusammenzählen','Fülle zuerst auf 10 auf und zähle dann den Rest dazu.',()=>{const a=R(2,10),b=R(2,10),c=10-a;return T(`${a} + ${b}`,a+b,c>0&&b>c?`Erst bis 10: ${a} + ${c} = 10. Dann den Rest: 10 + ${b-c} = ${a+b}.`:`Zähle von ${a} um ${b} weiter, dann bist du bei ${a+b}.`)}],
+['Minus bis 20','Zahlen abziehen','Geh zuerst zurück bis 10 und zieh dann den Rest ab.',()=>{const a=R(7,20),b=R(2,Math.min(a-1,10)),c=a-10;return T(`${a} − ${b}`,a-b,c>0&&b>c?`Erst bis 10: ${a} − ${c} = 10. Dann den Rest: 10 − ${b-c} = ${a-b}.`:`Probe: ${a-b} + ${b} = ${a}.`)}],
+['Plus und Minus bis 100','Zehner und Einer','Rechne zuerst die Zehner, dann die Einer.',()=>{if(R(0,1)){const a=R(12,79),b=R(11,99-a);return T(`${a} + ${b}`,a+b,steps(a,b,1))}const a=R(31,99),b=R(11,a-5);return T(`${a} − ${b}`,a-b,steps(a,b,-1))}],
+['Kleines Einmaleins','Malnehmen bis 10 · 10','Nutze leichte Reihen: mal 5 und mal 10 kennst du schnell, von dort rechnest du weiter.',()=>{const a=R(2,10),b=R(2,9);return T(`${a} · ${b}`,a*b,b>5?`Zerlege: ${a} · 5 = ${a*5} und ${a} · ${b-5} = ${a*(b-5)}. Zusammen ${a*b}.`:`${Array(b).fill(a).join(' + ')} = ${a*b}.`)}],
+['Teilen','Die Umkehrung vom Einmaleins','Frag umgekehrt: Womit muss ich malnehmen, damit die große Zahl herauskommt?',()=>{const b=R(2,10),q=R(2,10);return T(`${b*q} : ${b}`,q,`Frag umgekehrt: ${b} · ? = ${b*q}. Es ist ${b} · ${q} = ${b*q}.`)}],
+['Plus und Minus bis 1000','Dreistellige Zahlen','Rechne der Reihe nach: Hunderter, Zehner, Einer.',()=>{if(R(0,1)){const a=R(120,780),b=R(105,999-a);return T(`${a} + ${b}`,a+b,steps(a,b,1))}const a=R(320,999),b=R(105,a-20);return T(`${a} − ${b}`,a-b,steps(a,b,-1))}],
+['Großes Malnehmen','Zweistellig mal einstellig','Zerlege die große Zahl in Zehner und Einer und rechne beide Teile einzeln.',()=>{const z=R(1,9)*10,e=R(1,9),b=R(3,9);return T(`${z+e} · ${b}`,(z+e)*b,`Zerlege: ${z} · ${b} = ${z*b} und ${e} · ${b} = ${e*b}. Zusammen ${(z+e)*b}.`)}],
+['Punkt vor Strich','Reihenfolge und Klammern','Zuerst Klammern, dann mal und geteilt, zuletzt plus und minus.',()=>{const a=R(2,20),b=R(2,9),c=R(2,9);return P([()=>T(`${a} + ${b} · ${c}`,a+b*c,`Mal zuerst: ${b} · ${c} = ${b*c}. Dann ${a} + ${b*c} = ${a+b*c}.`),()=>T(`(${a} + ${b}) · ${c}`,(a+b)*c,`Klammer zuerst: ${a} + ${b} = ${a+b}. Dann ${a+b} · ${c} = ${(a+b)*c}.`),()=>T(`${a+b} − ${b*c} : ${c}`,a,`Geteilt zuerst: ${b*c} : ${c} = ${b}. Dann ${a+b} − ${b} = ${a}.`),()=>T(`${b} · ${c} − ${b-1}`,b*c-b+1,`Mal zuerst: ${b} · ${c} = ${b*c}. Dann ${b*c} − ${b-1} = ${b*c-b+1}.`)])()}],
+['Kommazahlen','Rechnen mit Dezimalzahlen','Rechne zuerst ohne Komma und setze es am Schluss wieder ein.',()=>{const a=R(11,99),b=R(11,99),c=R(2,9);const h=Math.max(a,b)+1,l=Math.min(a,b);return P([()=>T(`${m(a/10)} + ${m(b/10)}`,(a+b)/10,`Rechne in Zehnteln: ${a} + ${b} = ${a+b}, also ${m((a+b)/10)}.`),()=>T(`${m(h/10)} − ${m(l/10)}`,(h-l)/10,`Rechne in Zehnteln: ${h} − ${l} = ${h-l}, also ${m((h-l)/10)}.`),()=>T(`${m(a/10)} · ${c}`,a*c/10,`Ohne Komma: ${a} · ${c} = ${a*c}. Eine Stelle nach dem Komma, also ${m(a*c/10)}.`)])()}],
+['Brüche','Anteile und Bruchrechnen','Der untere Wert sagt, in wie viele Teile geteilt wird. Der obere sagt, wie viele du nimmst.',()=>{if(R(0,1)){const d=P([2,3,4,5,8,10]),n=R(1,d-1),x=R(2,12);return T(`${F(n,d)} von ${d*x}`,n*x,`Erst teilen: ${d*x} : ${d} = ${x}. Dann mal ${n}: ${x} · ${n} = ${n*x}.`)}const b=R(2,5),g=R(2,3),a=R(1,b-1),c=R(1,b*g-1),D=b*g;return T(`${F(a,b)} + ${F(c,D)} = ${F('?',D)}`,a*g+c,`Gleicher Nenner: ${a}/${b} erweitert mit ${g} ist ${a*g}/${D}. Dann ${a*g} + ${c} = ${a*g+c}, also ${a*g+c}/${D}.`)}],
+['Prozent','Anteile, Rabatte, Preise','10 % ist ein Zehntel, 25 % ein Viertel, 50 % die Hälfte. Daraus kannst du fast alles bauen.',()=>{const p=P([5,10,15,20,25,30,40,60,75]),n=R(2,20)*20,w=n*p/100,e=`1 % von ${n} ist ${m(n/100)}. Mal ${p} ergibt ${m(w)}.`;return P([()=>T(`${p} % von ${n}`,w,e),()=>T(`Eine Jacke kostet ${n} €. Du bekommst ${p} % Rabatt. Wie viel Euro zahlst du?`,n-w,e+` Der Preis ist ${n} − ${m(w)} = ${m(n-w)} €.`,1),()=>T(`${m(w)} von ${n} sind wie viel Prozent?`,p,`Teile den Anteil durch das Ganze: ${m(w)} : ${n} = ${m(p/100)}. Mal 100 sind das ${p} %.`,1)])()}],
+['Negative Zahlen','Unter null rechnen','Minus und Minus ergibt Plus. Stell dir bei Plus und Minus ein Thermometer vor.',()=>{const a=R(2,15),b=R(2,15),c=R(2,9),d=R(2,9);return P([()=>T(`${a} − ${a+b}`,-b,`Von ${a} um ${a} hinunter bis 0, dann noch ${b} weiter: ${m(-b)}.`),()=>T(`−${a} + ${b}`,b-a,`Starte bei −${a} und geh ${b} nach oben: ${m(b-a)}.`),()=>T(`${a} − (−${b})`,a+b,`Minus Minus wird Plus: ${a} + ${b} = ${a+b}.`),()=>T(`−${c} · ${d}`,-c*d,`${c} · ${d} = ${c*d}. Ein Minus bleibt übrig: −${c*d}.`),()=>T(`−${c} · (−${d})`,c*d,`${c} · ${d} = ${c*d}. Zwei Minus heben sich auf, das Ergebnis ist positiv.`)])()}],
+['Potenzen und Wurzeln','Hochzahlen und Quadratwurzeln','5² heißt 5 · 5. Die Wurzel fragt umgekehrt: Welche Zahl mal sich selbst ergibt das?',()=>{const a=R(3,15),b=R(2,5),c=R(3,12);const S={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};return P([()=>T(`${a}²`,a*a,`${a} · ${a} = ${a*a}.`),()=>T(`√${a*a}`,a,`${a} · ${a} = ${a*a}, also ist die Wurzel ${a}.`),()=>{const x=P([[2,3],[2,4],[2,5],[2,6],[3,3],[3,4],[4,3],[5,3],[10,3]]);return T(`${x[0]}${S[x[1]]}`,x[0]**x[1],`${Array(x[1]).fill(x[0]).join(' · ')} = ${x[0]**x[1]}.`)},()=>T(`√${c*c} + ${b}³`,c+b**3,`√${c*c} = ${c} und ${b}³ = ${b**3}. Zusammen ${c+b**3}.`)])()}],
+['Gleichungen','x finden','Mach auf beiden Seiten immer dasselbe, bis x allein steht.',()=>{const x=P([R(2,12),R(2,12),-R(2,8)]),a=R(2,9),b=R(2,20),c=R(1,a-1);return P([()=>T(`${a}x + ${b} = ${m(a*x+b)}<br>x = ?`,x,`Minus ${b}: ${a}x = ${m(a*x)}. Geteilt durch ${a}: x = ${m(x)}.`),()=>T(`${a}x − ${b} = ${m(a*x-b)}<br>x = ?`,x,`Plus ${b}: ${a}x = ${m(a*x)}. Geteilt durch ${a}: x = ${m(x)}.`),()=>T(`${a} · (x + ${b}) = ${m(a*(x+b))}<br>x = ?`,x,`Geteilt durch ${a}: x + ${b} = ${m(x+b)}. Minus ${b}: x = ${m(x)}.`),()=>{const u=a+1,d=(u-c)*x+b,z=u-c,cx=c>1?c+'x':'x';return T(`${u}x + ${b} = ${cx} ${d<0?'−':'+'} ${Math.abs(d)}<br>x = ?`,x,`Minus ${cx}: ${z}x + ${b} = ${m(d)}. Minus ${b}: ${z}x = ${m(z*x)}. Geteilt durch ${z}: x = ${m(x)}.`)}])()}],
+['Der Gipfel','Alles Schwere gemischt','Schau zuerst, welche Art Aufgabe es ist. Dann Klammern, Hochzahlen, Punkt, Strich.',()=>{const a=R(3,12),b=R(2,20),c=R(2,6);return P([()=>T(`x² + ${b} = ${a*a+b}<br>x ist positiv, x = ?`,a,`Minus ${b}: x² = ${a*a}. Wurzel ziehen: x = ${a}.`),()=>T(`(${a}² − ${b}) · ${c}`,(a*a-b)*c,`${a}² = ${a*a}. Klammer: ${a*a} − ${b} = ${m(a*a-b)}. Mal ${c}: ${m((a*a-b)*c)}.`),()=>{const n=R(2,12)*20,v=n*1.2;return T(`Ein Gerät kostet mit 20 % Steuer ${m(v)} €. Wie viel kostet es ohne Steuer?`,n,`${m(v)} € sind 120 %. Geteilt durch 1,2 ergibt ${n} €.`,1)},()=>{const u=R(12,29),w=R(11,19);return T(`${u} · ${w}`,u*w,`Zerlege: ${u} · 10 = ${u*10} und ${u} · ${w-10} = ${u*(w-10)}. Zusammen ${u*w}.`)},...[8,9,10,11,12,13].map(i=>L[i][3])])()}]
+];
+const KEY='rechengipfel1';let D={s:{},w:[],h:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)D={...D,...x}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+let S={v:'home'},timer=0,busy=0;
+// ---- Berg
+const pts=[[20,180],[70,165],[110,142],[150,132],[190,104],[230,92],[265,66],[300,54],[318,39]];
+const seg=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1])),len=seg.reduce((a,b)=>a+b);
+const at=t=>{let d=Math.min(1,Math.max(0,t))*len,i=0;while(i<seg.length-1&&d>seg[i])d-=seg[i++];const f=Math.min(1,d/seg[i]),a=pts[i],b=pts[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const scene=(done,n)=>{$('dots').innerHTML=Array.from({length:n},(_,i)=>{const[x,y]=at((i+1)/n);return`<circle cx="${x}" cy="${y+5}" r="2.8" fill="${i<done?'var(--sun)':'var(--rock)'}" stroke="var(--snow)" stroke-width="1"/>`}).join('');const[x,y]=at(done/n);$('gams').style.transform=`translate(${x}px,${y}px)`};
+const stars=n=>[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M12 2l3 6.7 7.2.8-5.4 4.9 1.5 7.1L12 17.9l-6.3 3.6 1.5-7.1L1.8 9.500l7.2-.8z"/></svg>`).join('');
+const show=v=>{S.v=v;for(const i of['home','play','end'])$(i).hidden=i!==v;$('top').hidden=v!=='home';document.body.className=v==='play'?'play':'';if(v!=='play')scrollTo(0,0)};
+const nextLv=()=>{const i=L.findIndex((_,i)=>!D.s[i]);return i<0?14:i};
+// ---- Übersicht
+const home=()=>{clearInterval(timer);busy=0;show('home');const c=L.filter((_,i)=>D.s[i]).length,n=nextLv();
+$('sub').textContent=c?`${c} von 15 Stufen geschafft`:'15 Stufen vom Tal bis zum Gipfel';
+$('go').textContent=`${c?'Weiter mit':'Start:'} Stufe ${n+1}`;$('fast').textContent=D.h?`60 Sekunden, Rekord ${D.h}`:'60-Sekunden-Runde';
+$('err').hidden=!D.w.length;$('err').textContent=`Meine Fehler üben (${D.w.length})`;
+$('lv').innerHTML=L.map((l,i)=>`<button data-i="${i}" class="${D.s[i]?'d':i===n?'n':''}"><b>${i+1}</b><span><strong>${l[0]}</strong><small>${l[1]}</small></span><span class="st" role="img" aria-label="${D.s[i]||0} von 3 Sternen">${stars(D.s[i]||0)}</span></button>`).join('');scene(c,15)};
+// ---- Runde
+const mk=(g,n)=>{const o=[],u=new Set;let t=0;while(o.length<n&&t++<500){const x=g();if(!u.has(x.q)){u.add(x.q);o.push(x)}}return o};
+const start=(mode,lv)=>{clearInterval(timer);const Q=mode==='fast'?[]:mode==='err'?D.w.slice(0,10).map(x=>({...x})):mk(L[lv][3],10);if(mode!=='fast')Q.forEach(x=>x.i??=lv);
+S={v:'play',mode,lv,Q,n:Q.length,done:0,first:0,t:60};if(mode==='fast')addFast();play()};
+const addFast=()=>{let p=L.map((_,i)=>i).filter(i=>D.s[i]);if(p.length<3)p=[...new Set([0,1,2,...p])];const i=P(p);S.Q=[{...L[i][3](),i}]};
+const play=()=>{show('play');busy=0;if(S.mode==='fast'){clearInterval(timer);timer=setInterval(()=>{S.t--;info();if(S.t<=0)finish()},1000)}ask()};
+const info=()=>{$('info').textContent=S.mode==='fast'?`Noch ${Math.max(0,S.t)} s, ${S.done} richtig`:`${S.mode==='err'?'Fehler üben':'Stufe '+(S.lv+1)}: ${S.done} von ${S.n}`;scene(S.mode==='fast'?Math.min(S.done,20):S.done,S.mode==='fast'?20:S.n)};
+const draw=()=>{$('in').textContent=S.x||' '};
+const ask=()=>{busy=0;S.x='';S.wrong=0;const c=S.Q[0];$('q').innerHTML=c.l||/x/.test(c.q)?c.q:/\?/.test(c.q)?c.q:c.q+' =';$('q').className=c.l||/<br>/.test(c.q)?'long':'';
+$('in').className='';$('tip').hidden=true;$('tip').textContent=L[c.i][2];$('tb').hidden=S.mode==='fast';$('ex').hidden=true;$('pad').hidden=false;draw();info()};
+const same=(a,b)=>a.q===b.q;
+const check=()=>{if(busy||!/\d/.test(S.x))return;const c=S.Q[0],v=parseFloat(S.x.replace('−','-').replace(',','.')),good=Math.abs(v-c.a)<1e-6;busy=1;
+$('in').className=good?'ok':'no';
+if(good){S.done++;if(!c.again){S.first++;if(S.mode!=='fast')D.w=D.w.filter(x=>!same(x,c));save()}info();const s=S;setTimeout(()=>{if(S!==s||S.v!=='play')return;if(S.mode==='fast'){addFast();ask()}else{S.Q.shift();S.Q.length?ask():finish()}},S.mode==='fast'?250:650);return}
+if(!D.w.some(x=>same(x,c)))D.w=[{q:c.q,a:c.a,e:c.e,l:c.l,i:c.i},...D.w].slice(0,40);save();
+if(S.mode==='fast'){$('in').textContent=`Richtig: ${m(c.a)}`;const s=S;setTimeout(()=>{if(S===s&&S.v==='play'){addFast();ask()}},1100);return}
+S.wrong=1;S.gave=S.x;explain()};
+const explain=()=>{busy=1;const c=S.Q[0];$('in').className='no';$('in').textContent=S.gave;$('exa').textContent=`Richtig ist ${m(c.a)}`;$('exw').textContent=c.e;$('pad').hidden=true;$('tip').hidden=true;$('ex').hidden=false;$('next').focus({preventScroll:true})};
+const finish=()=>{clearInterval(timer);busy=0;const f=S.mode==='fast',lvl=S.mode==='lv';let n=0,rec=0;
+if(f){rec=S.done>D.h;if(rec)D.h=S.done}else{const p=S.first/S.n;n=p>=.9?3:p>=.7?2:1;if(lvl)D.s[S.lv]=Math.max(D.s[S.lv]||0,n)}
+save();S.n2=n;S.rec=rec;end()};
+const end=()=>{show('end');const f=S.mode==='fast',lvl=S.mode==='lv';
+$('eh').textContent=f?(S.rec?'Neuer Rekord':'Zeit ist um'):lvl?(S.lv===14?'Du stehst am Gipfel':`Stufe ${S.lv+1} geschafft`):'Fehler geübt';
+$('es').hidden=f;$('es').innerHTML=stars(S.n2);
+$('et').textContent=f?`${S.done} richtige Antworten in 60 Sekunden. Dein Rekord: ${D.h}.`:`${S.first} von ${S.n} auf Anhieb richtig.`+(S.n2<2&&lvl?' Übe die Stufe ruhig noch einmal, bevor du weitergehst.':'');
+$('e1').hidden=!(lvl&&S.lv<14);if(lvl&&S.lv<14)$('e1').textContent=`Weiter: ${L[S.lv+1][0]}`;$('e2').hidden=S.mode==='err'&&!D.w.length;
+scene(f?Math.min(S.done,20):1,f?20:1)};
+// ---- Eingabe
+const press=c=>{if(busy||S.v!=='play')return;let x=S.x;if(c==='OK')return check();if(c==='del')x=x.slice(0,-1);else if(c==='−')x=x[0]==='−'?x.slice(1):'−'+x;else if(x.length<8&&!(c===','&&x.includes(',')))x+=c===','&&!/\d/.test(x)?'0,':c;S.x=x;draw()};
+$('pad').innerHTML=[7,8,9,'del',4,5,6,'−',1,2,3,',',0,'OK'].map(c=>`<button data-k="${c}" class="${c===0||c==='OK'?'w':''} ${c==='OK'?'go':''}" ${c==='del'?'aria-label="Löschen"':c==='−'?'aria-label="Minus"':c===','?'aria-label="Komma"':''}>${c==='del'?'⌫':c}</button>`).join('');
+$('pad').addEventListener('pointerdown',e=>e.preventDefault());
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)};
+addEventListener('keydown',e=>{if(S.v!=='play'||e.ctrlKey||e.metaKey)return;const c=/^\d$/.test(e.key)?e.key:{',':',','.':',','-':'−',Backspace:'del',Enter:'OK'}[e.key];if(!c||(c==='OK'&&document.activeElement?.tagName==='BUTTON'))return;e.preventDefault();press(c)});
+$('next').onclick=()=>{const c=S.Q.shift();S.Q.push({...c,again:1});ask()};
+$('tb').onclick=()=>{if(!S.wrong)$('tip').hidden=!$('tip').hidden};
+$('quit').onclick=home;$('go').onclick=()=>start('lv',nextLv());$('fast').onclick=()=>start('fast');$('err').onclick=()=>start('err');
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)start('lv',+b.dataset.i)};
+$('e1').onclick=()=>start('lv',S.lv+1);$('e2').onclick=()=>start(S.mode,S.lv);$('e3').onclick=home;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
+const boot=d=>{if(d?.v==='play'&&d.Q?.length){S=d;const x=S.x,w=S.wrong;play();if(w){S.wrong=1;explain()}else{S.x=x||'';draw()}}else if(d?.v==='end'){S=d;end()}else home()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
