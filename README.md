@@ -47,3 +47,13 @@ Lern-App für Englisch im Beruf. Über GitHub Pages (Branch `main`, Ordner `/ (r
 - `podcasts.js` – Texte der Podcast-Folgen, `audio.js` – Zuordnung Text → Audiodatei und Zeiten (automatisch erzeugt)
 - `audio/` – Sprachdateien, erzeugt mit dem Sprachmodell Kokoro 82M (Apache-2.0)
 - `sw.js`, `manifest.webmanifest` – damit die App installierbar ist und offline läuft
+
+## Skispringen (`public/skispringen/`)
+
+3D-Skisprungspiel für Handy und PC. Über GitHub Pages: <https://huebwo.github.io/Bestellen/public/skispringen/>
+
+- `index.html` – Seite und Anzeige, `spiel.js` – Ablauf, Steuerung, Kameras, Wertung und Zeitlupe
+- `physik.js` – Schanzenprofile und Flugphysik (hier lässt sich die Schwierigkeit einstellen)
+- `welt.js`, `licht.js`, `springer.js`, `ton.js`, `geo.js` – Schanze und Wald, Licht, Springer, Klang, Hilfsgeometrie
+- `daten/` – vorab berechnete Landschaft, Bäume, Zuschauer und das Springermodell
+- Die 3D-Bibliothek Three.js 0.170.0 (MIT) wird von jsDelivr geladen
